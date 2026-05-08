@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="myAPT Partners">
+<meta name="theme-color" content="#1A1A1A">
+<title>myAPT · Partners</title>
+
+<!-- Inline favicon (gold halo emoji-style) -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><ellipse cx='50' cy='50' rx='38' ry='14' fill='none' stroke='%23C39430' stroke-width='6'/></svg>">
+
+<style>
+/* ─────────────────────────────────────────────────────────────
+   BRAND TOKENS — extracted from myAPT logo
+   ───────────────────────────────────────────────────────────── */
+:root {
+  --ink:        #1A1A1A;
+  --black:      #303030;
+  --charcoal:   #4A4A4A;
+  --cream:      #FAF6EE;
+  --cream-deep: #F2EBDC;
+  --gold:       #C39430;
+  --gold-bright:#E1B849;
+  --gold-light: #F2D77A;
+  --gold-faint: #F8EDC8;
+  --hairline:   #D8CFB8;
+  --muted:      #8A8478;
+  --green:      #2E7D5B;
+  --green-bg:   #D9EAE0;
+  --red:        #B0432F;
+  --red-bg:     #F1D9D2;
+  --yellow-bg:  #FBEFC4;
+  --gray-bg:    #ECE7DA;
+
+  --safe-top: env(safe-area-inset-top, 0);
+  --safe-bottom: env(safe-area-inset-bottom, 0);
+
+  --font-display: ui-serif, Georgia, 'Times New Roman', serif;
+  --font-body: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Monaco, monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  overscroll-behavior-y: none;
+  height: 100%;
+}
+
+body {
+  padding-top: var(--safe-top);
+  padding-bottom: calc(var(--safe-bottom) + 80px);
+  min-height: 100vh;
+  position: relative;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   APP CHROME — top bar w/ logo
+   ───────────────────────────────────────────────────────────── */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--cream);
+  border-bottom: 1px solid var(--hairline);
+  padding: 12px 16px;
+  padding-top: calc(12px + var(--safe-top));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.logo .my { font-weight: 400; }
+.logo .apt { font-weight: 700; color: var(--gold); }
+
+.halo {
+  display: inline-block;
+  width: 24px;
+  height: 9px;
+  border: 1.8px solid var(--gold-bright);
+  border-radius: 50%;
+  position: relative;
+  margin-right: 4px;
+  transform: rotate(-12deg);
+}
+.halo::before {
+  content: '✦';
+  position: absolute;
+  left: -4px;
+  top: -8px;
+  color: var(--gold-bright);
+  font-size: 10px;
+}
+
+.sync-status {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.sync-status.local { color: var(--gold); }
+.sync-status.synced { color: var(--green); }
+
+/* ─────────────────────────────────────────────────────────────
+   STATS STRIP
+   ───────────────────────────────────────────────────────────── */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+}
+.stat {
+  background: var(--cream);
+  padding: 14px 8px;
+  text-align: center;
+}
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1;
+}
+.stat-num.yes { color: var(--green); }
+.stat-num.gold { color: var(--gold); }
+.stat-label {
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   YES STACK — your social-proof name-drop list, always visible
+   ───────────────────────────────────────────────────────────── */
+.yes-stack {
+  background: var(--gold-faint);
+  border-bottom: 1px solid var(--hairline);
+  padding: 10px 16px;
+}
+.yes-stack-label {
+  font-size: 10px;
+  color: var(--gold);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.yes-stack-names {
+  font-size: 13px;
+  color: var(--ink);
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   FILTER CHIPS
+   ───────────────────────────────────────────────────────────── */
+.filters {
+  position: sticky;
+  top: 56px;
+  background: var(--cream);
+  z-index: 50;
+  padding: 10px 16px 8px;
+  border-bottom: 1px solid var(--hairline);
+  overflow-x: auto;
+  white-space: nowrap;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.filters::-webkit-scrollbar { display: none; }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 12px;
+  margin-right: 6px;
+  border-radius: 18px;
+  background: transparent;
+  border: 1px solid var(--hairline);
+  font-size: 13px;
+  color: var(--charcoal);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  user-select: none;
+}
+.chip.active {
+  background: var(--ink);
+  color: var(--cream);
+  border-color: var(--ink);
+}
+.chip-count {
+  font-size: 11px;
+  opacity: 0.6;
+  margin-left: 2px;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   SEARCH
+   ───────────────────────────────────────────────────────────── */
+.search-wrap {
+  padding: 10px 16px 6px;
+  background: var(--cream);
+  border-bottom: 1px solid var(--hairline);
+  position: sticky;
+  top: 102px;
+  z-index: 49;
+}
+.search {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  font-size: 16px;
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.15s;
+}
+.search:focus { border-color: var(--gold); background: #fff; }
+.search::placeholder { color: var(--muted); }
+
+/* ─────────────────────────────────────────────────────────────
+   LIST
+   ───────────────────────────────────────────────────────────── */
+.list {
+  padding: 4px 12px 20px;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin: 8px 0;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.08s, box-shadow 0.12s;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.card:active {
+  transform: scale(0.99);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.card-status-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-top: 6px;
+  flex-shrink: 0;
+  background: var(--hairline);
+}
+.card-status-dot.yes { background: var(--green); box-shadow: 0 0 0 3px var(--green-bg); }
+.card-status-dot.no { background: var(--red); box-shadow: 0 0 0 3px var(--red-bg); }
+.card-status-dot.revisit { background: var(--gold-bright); box-shadow: 0 0 0 3px var(--gold-faint); }
+.card-status-dot.pending { background: var(--gold); }
+
+.card-body { flex: 1; min-width: 0; }
+
+.card-name {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  margin-bottom: 2px;
+}
+
+.card-meta {
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+.card-meta .dot { color: var(--hairline); }
+
+.card-tier {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  background: var(--gold);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+.card-tier.t2 { background: var(--charcoal); }
+.card-tier.t3 { background: var(--muted); }
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   DETAIL OVERLAY
+   ───────────────────────────────────────────────────────────── */
+.detail-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--cream);
+  z-index: 200;
+  display: none;
+  flex-direction: column;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.detail-overlay.open { display: flex; }
+
+.detail-header {
+  padding: 12px 16px;
+  padding-top: calc(12px + var(--safe-top));
+  background: var(--cream);
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.back-btn {
+  background: transparent;
+  border: none;
+  font-size: 16px;
+  color: var(--ink);
+  cursor: pointer;
+  padding: 6px 8px 6px 0;
+  font-weight: 500;
+}
+.detail-header-title {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--charcoal);
+  letter-spacing: -0.01em;
+}
+
+.detail-body {
+  padding: 20px 16px;
+  flex: 1;
+}
+
+.detail-name {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+
+.detail-tags {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.tag {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  background: var(--cream-deep);
+  color: var(--charcoal);
+}
+.tag.tier1 { background: var(--gold); color: #fff; }
+.tag.tier2 { background: var(--charcoal); color: #fff; }
+.tag.score { background: var(--gold-faint); color: var(--gold); }
+
+.detail-section {
+  margin: 18px 0;
+  padding: 0;
+}
+.detail-label {
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.detail-value {
+  font-size: 15px;
+  color: var(--ink);
+  line-height: 1.5;
+}
+.detail-value a {
+  color: var(--gold);
+  text-decoration: none;
+  font-weight: 600;
+}
+.detail-value.notes {
+  font-size: 14px;
+  color: var(--charcoal);
+  background: var(--cream-deep);
+  padding: 12px 14px;
+  border-radius: 8px;
+  border-left: 3px solid var(--gold);
+}
+
+textarea.notes-edit {
+  width: 100%;
+  min-height: 80px;
+  padding: 12px 14px;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: var(--font-body);
+  background: #fff;
+  color: var(--ink);
+  resize: vertical;
+  outline: none;
+}
+textarea.notes-edit:focus { border-color: var(--gold); }
+
+input.spoke-to-edit {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: var(--font-body);
+  background: #fff;
+  color: var(--ink);
+  outline: none;
+}
+input.spoke-to-edit:focus { border-color: var(--gold); }
+
+/* ─────────────────────────────────────────────────────────────
+   STATUS ACTION BUTTONS
+   ───────────────────────────────────────────────────────────── */
+.status-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 24px 0 8px;
+}
+.status-btn {
+  padding: 18px 12px;
+  border: 2px solid var(--hairline);
+  background: #fff;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+  letter-spacing: 0.02em;
+  transition: all 0.12s;
+  font-family: var(--font-body);
+}
+.status-btn:active { transform: scale(0.97); }
+
+.status-btn.yes { border-color: var(--green); color: var(--green); }
+.status-btn.yes.active, .status-btn.yes:hover { background: var(--green); color: #fff; }
+
+.status-btn.no { border-color: var(--red); color: var(--red); }
+.status-btn.no.active, .status-btn.no:hover { background: var(--red); color: #fff; }
+
+.status-btn.revisit { border-color: var(--gold-bright); color: var(--gold); }
+.status-btn.revisit.active, .status-btn.revisit:hover { background: var(--gold-bright); color: #fff; }
+
+.status-btn.notin { border-color: var(--charcoal); color: var(--charcoal); }
+.status-btn.notin.active, .status-btn.notin:hover { background: var(--charcoal); color: #fff; }
+
+.detail-call-btn {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin-top: 16px;
+  background: var(--ink);
+  color: var(--cream);
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+}
+
+.detail-maps-btn {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin-top: 8px;
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   TOAST
+   ───────────────────────────────────────────────────────────── */
+.toast {
+  position: fixed;
+  bottom: calc(20px + var(--safe-bottom));
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: var(--ink);
+  color: var(--cream);
+  padding: 12px 20px;
+  border-radius: 24px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+  z-index: 500;
+  opacity: 0;
+  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  pointer-events: none;
+  max-width: 90vw;
+}
+.toast.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+.toast.gold { background: var(--gold); }
+.toast.green { background: var(--green); }
+
+/* ─────────────────────────────────────────────────────────────
+   BOTTOM SETTINGS
+   ───────────────────────────────────────────────────────────── */
+.settings-fab {
+  position: fixed;
+  bottom: calc(16px + var(--safe-bottom));
+  right: 16px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--cream);
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 90;
+}
+
+.settings-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 300;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+}
+.settings-overlay.open { display: flex; }
+
+.settings-sheet {
+  background: var(--cream);
+  width: 100%;
+  max-width: 500px;
+  border-radius: 20px 20px 0 0;
+  padding: 20px 20px calc(40px + var(--safe-bottom));
+  max-height: 80vh;
+  overflow-y: auto;
+}
+.settings-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  letter-spacing: -0.01em;
+}
+.settings-section {
+  margin: 18px 0;
+}
+.settings-section-label {
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.settings-input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: var(--font-mono);
+  margin-bottom: 8px;
+}
+.settings-btn {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  background: var(--ink);
+  color: var(--cream);
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 8px;
+}
+.settings-btn.secondary {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+}
+.settings-btn.danger {
+  background: transparent;
+  color: var(--red);
+  border: 1px solid var(--red);
+}
+
+.help-text {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+  margin-top: 6px;
+}
+.help-text code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  background: var(--cream-deep);
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   STAGGERED LOAD ANIMATION
+   ───────────────────────────────────────────────────────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.card { animation: fadeInUp 0.25s ease-out backwards; }
+
+/* hide initial flash */
+.app { opacity: 0; transition: opacity 0.2s; }
+.app.ready { opacity: 1; }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+<!-- ╭──────────────────────── TOP BAR ────────────────────────╮ -->
+<div class="topbar">
+  <div class="logo">
+    <span class="halo"></span>
+    <span class="my">my</span><span class="apt">APT</span>
+    <span style="font-family:var(--font-body);font-size:11px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;font-weight:600;margin-left:8px;">Partners</span>
+  </div>
+  <div class="sync-status local" id="sync-status">LOCAL</div>
+</div>
+
+<!-- ╭──────────────────────── STATS ────────────────────────╮ -->
+<div class="stats">
+  <div class="stat">
+    <div class="stat-num yes" id="stat-yes">0</div>
+    <div class="stat-label">Yes</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num gold" id="stat-revisit">0</div>
+    <div class="stat-label">Revisit</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num" id="stat-tier1">0</div>
+    <div class="stat-label">T1 Left</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num" id="stat-total">0</div>
+    <div class="stat-label">Total</div>
+  </div>
+</div>
+
+<!-- ╭──────────────────────── YES STACK ────────────────────────╮ -->
+<div class="yes-stack" id="yes-stack" style="display:none">
+  <div class="yes-stack-label">✦ Your social proof</div>
+  <div class="yes-stack-names" id="yes-stack-names"></div>
+</div>
+
+<!-- ╭──────────────────────── FILTERS ────────────────────────╮ -->
+<div class="filters" id="filters"></div>
+
+<!-- ╭──────────────────────── SEARCH ────────────────────────╮ -->
+<div class="search-wrap">
+  <input type="search" class="search" id="search" placeholder="Search business or neighborhood…" autocomplete="off">
+</div>
+
+<!-- ╭──────────────────────── LIST ────────────────────────╮ -->
+<div class="list" id="list"></div>
+
+</div>
+
+<!-- ╭──────────────────────── DETAIL OVERLAY ────────────────────────╮ -->
+<div class="detail-overlay" id="detail">
+  <div class="detail-header">
+    <button class="back-btn" id="back-btn">← Back</button>
+    <span class="detail-header-title" id="detail-header-title"></span>
+  </div>
+  <div class="detail-body" id="detail-body"></div>
+</div>
+
+<!-- ╭──────────────────────── SETTINGS ────────────────────────╮ -->
+<button class="settings-fab" id="settings-fab" aria-label="Settings">⚙</button>
+
+<div class="settings-overlay" id="settings-overlay">
+  <div class="settings-sheet">
+    <div class="settings-title">Settings</div>
+
+    <div class="settings-section">
+      <div class="settings-section-label">Google Sheets sync</div>
+      <input class="settings-input" id="webhook-url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off">
+      <button class="settings-btn" id="save-webhook">Save & sync</button>
+      <div class="help-text">
+        Paste your Google Apps Script Web App URL. See setup instructions in chat. Without it, all data lives only on this device.
+      </div>
+    </div>
+
+    <div class="settings-section">
+      <div class="settings-section-label">Data</div>
+      <button class="settings-btn secondary" id="export-csv">Export updated CSV</button>
+      <button class="settings-btn secondary" id="reset-confirm" style="margin-top:8px">Reset to seed data</button>
+      <div class="help-text" id="last-saved-help">
+        Saved to this device's storage. Not yet synced to Google Sheets.
+      </div>
+    </div>
+
+    <button class="settings-btn secondary" id="close-settings" style="margin-top:24px">Close</button>
+  </div>
+</div>
+
+<!-- ╭──────────────────────── TOAST ────────────────────────╮ -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ═════════════════════════════════════════════════════════════
+// SEED DATA — embedded so app works offline from first load
+// ═════════════════════════════════════════════════════════════
+const SEED_RECORDS = [{"Status":"YES","Tier":"1","Score":"10","Business Name":"Hevi Cafe","Category":"Cafe","Neighborhood":"River North","Address":"River North","Phone":"—","Hours":"Mon-Sun 7AM-5PM","Spoke To":"Owner","Pitch Date":"Day 1 — May 2026","Nearby Buildings":"AMLI 808, Hubbard 221","Notes":"✅ FIRST YES. Owner-operated, brand new. Confirm contact for QR drop-off at launch.","id":1},{"Status":"YES","Tier":"1","Score":"9","Business Name":"Ground Up Coffee & Bites","Category":"Cafe","Neighborhood":"River North","Address":"River North","Phone":"+1 312-600-9128","Hours":"Mon-Fri 6:30AM-5:30PM, Sat-Sun 7:30AM-4PM","Spoke To":"Alex (owner)","Pitch Date":"Day 1","Nearby Buildings":"AMLI 808, Hubbard 221, Wells/Hubbard towers","Notes":"✅ Owner Alex named in reviews. Confirmed yes.","id":2},{"Status":"YES","Tier":"1","Score":"9","Business Name":"Gold Coast Cafe","Category":"Cafe","Neighborhood":"Gold Coast","Address":"—","Phone":"+1 312-291-8185","Hours":"Mon-Thu 7AM-10PM, Fri 7AM-12AM, Sat 8AM-12AM, Sun 8AM-11PM","Spoke To":"Owner","Pitch Date":"Day 1 (final stop near Chestnut Place)","Nearby Buildings":"Chestnut Place, Gold Coast towers","Notes":"✅ CONFIRMED YES. Independent, late hours.","id":3},{"Status":"REVISIT","Tier":"1","Score":"8","Business Name":"TARY","Category":"Cafe","Neighborhood":"River North","Address":"21 W Hubbard St area","Phone":"+1 773-771-9473","Hours":"Mon-Sun 7AM-8PM (Tue 7AM-5PM)","Spoke To":"Manager not in","Pitch Date":"Day 1 — Revisit","Nearby Buildings":"AMLI 808, Hubbard 221","Notes":"⏳ Manager not in, smudged note attempt. Send digital note. Distinctive Kazakh cafe, founder-led. 4.7★/951.","id":4},{"Status":"Not Approached","Tier":"1","Score":"10","Business Name":"Gus' Sip & Dip","Category":"Bar","Neighborhood":"River North","Address":"51 W Hubbard St Suite 100","Phone":"+1 312-736-0163","Hours":"Mon-Thu+Sun 4PM-12AM, Fri-Sat 12PM-1AM","Spoke To":"","Pitch Date":"","Nearby Buildings":"AMLI 808, Hubbard 221","Notes":"⭐ 4.9★ / 2,800+ reviews. ICP magnet. Use happy hour menu pitch. Independent.","id":5},{"Status":"Not Approached","Tier":"1","Score":"10","Business Name":"Old Town Ale House","Category":"Bar (Dive)","Neighborhood":"Old Town","Address":"219 W North Ave","Phone":"+1 312-944-7020","Hours":"Mon-Sun 3PM-4AM/5AM","Spoke To":"","Pitch Date":"","Nearby Buildings":"Old Town/Lincoln Park border towers","Notes":"⭐ ICONIC since 1958. Cash-only. Owner is the painter. Walk in respectfully. Worth longer conversation. PRIME yes.","id":6},{"Status":"Not Approached","Tier":"1","Score":"10","Business Name":"Soloway Coffee","Category":"Cafe","Neighborhood":"Lincoln Park","Address":"2275 N Lincoln Ave","Phone":"+1 773-300-8262","Hours":"Mon-Sun 7AM-5PM","Spoke To":"","Pitch Date":"","Nearby Buildings":"Lincoln Park towers, Webster Place","Notes":"⭐ 569 reviews 4.5★. Pistachio croissant cult following. Owner-operated. Strong yes.","id":7},{"Status":"Not Approached","Tier":"1","Score":"10","Business Name":"ReForm Pilates","Category":"Fitness","Neighborhood":"Lincoln Park","Address":"2819 N Lincoln Ave","Phone":"+1 312-854-2276","Hours":"Mon-Sun varied hours","Spoke To":"","Pitch Date":"","Nearby Buildings":"Lincoln Park / Lakeview","Notes":"⭐ 5.0★/43. Owner Dawn is the brand. Boutique. Owner-led teaches. Direct partner ask.","id":8},{"Status":"Not Approached","Tier":"1","Score":"10","Business Name":"Pilatesville Lincoln Park","Category":"Fitness","Neighborhood":"Lincoln Park","Address":"1617 N Clybourn Ave","Phone":"+1 312-312-1111","Hours":"Mon-Sun 6:30AM-8:30PM","Spoke To":"","Pitch Date":"","Nearby Buildings":"Clybourn corridor towers","Notes":"⭐ Sister to Streeterville Pilatesville. Same brand. Pursue with Streeterville location.","id":9},{"Status":"Not Approached","Tier":"1","Score":"10","Business Name":"Bowie Barker Lincoln Park","Category":"Pet","Neighborhood":"Lincoln Park","Address":"1123 W Armitage Ave","Phone":"+1 312-931-8260","Hours":"Mon-Sun 8AM-6PM","Spoke To":"","Pitch Date":"","Nearby Buildings":"Armitage corridor","Notes":"⭐ 4.8★/138. DIY tubs + grooming. Locally beloved. Photo updates to clients. Strong yes.","id":10},{"Status":"Not Approached","Tier":"1","Score":"10","Business Name":"Move Along Coffee","Category":"Cafe","Neighborhood":"West Loop","Address":"1223 W Grand Ave","Phone":"—","Hours":"Tue-Sat 8AM-4PM (Closed Sun-Mon)","Spoke To":"","Pitch Date":"","Nearby Buildings":"Grand Ave towers, West Loop core","Notes":"⭐⭐ 4.9★/272. 'Owner takes time to chat with everyone.' Window-walk-up. Best donuts in Chicago per reviewer. Strongest cafe yes potential.","id":11},{"Status":"Not Approached","Tier":"1","Score":"10","Business Name":"Bar La Rue","Category":"Bar/Restaurant","Neighborhood":"West Loop","Address":"820 W Fulton St","Phone":"+1 312-533-4607","Hours":"Mon-Sun 4PM-12AM (varied)","Spoke To":"","Pitch Date":"","Nearby Buildings":"Fulton Market towers, West Loop core","Notes":"⭐ 4.8★/2,614 — extremely high traffic. Premium aesthetic — map-only ask. Massive potential reach.","id":12},{"Status":"Not Approached","Tier":"1","Score":"10","Business Name":"Better Posture Pilates","Category":"Fitness","Neighborhood":"West Loop","Address":"1357 W Grand Ave","Phone":"+1 773-386-8831","Hours":"Mon-Sun 7AM-7PM","Spoke To":"","Pitch Date":"","Nearby Buildings":"Grand Ave / West Loop towers","Notes":"⭐ 5.0★/120. Owner Marilyn is the brand. Small classes, individual attention. Easy yes.","id":13},{"Status":"Not Approached","Tier":"1","Score":"10","Business Name":"The Sol Room","Category":"Fitness","Neighborhood":"West Loop","Address":"647 W Randolph St","Phone":"+1 773-520-8999","Hours":"Mon-Sun 7AM-6PM","Spoke To":"","Pitch Date":"","Nearby Buildings":"Randolph corridor towers","Notes":"⭐ 5.0★/73. 'Most beautiful Pilates studio in Chicago.' Premium. Owner Jia is the brand. Strong yes.","id":14},{"Status":"Not Approached","Tier":"1","Score":"9","Business Name":"Nimble","Category":"Cafe","Neighborhood":"River North","Address":"—","Phone":"+1 312-763-6937","Hours":"Mon-Sun 7AM-10PM","Spoke To":"","Pitch Date":"","Nearby Buildings":"Gold Coast/RN border towers","Notes":"✅ Coffee + wine bar hybrid. Premium aesthetic. Owner-operated. 4.8★. STRONG YES potential.","id":15},{"Status":"Not Approached","Tier":"1","Score":"9","Business Name":"Big Shoulders Coffee","Category":"Cafe","Neighborhood":"Gold Coast","Address":"858 N State St","Phone":"+1 312-631-3970","Hours":"Mon-Fri 6:30AM-5PM, Sat-Sun 7AM-5PM","Spoke To":"","Pitch Date":"","Nearby Buildings":"Chestnut Place, 850 N State buildings","Notes":"⭐ Independent roaster. Roasts own beans. Own syrups. Reviewer: 'no pretentious attitude.' Strong yes.","id":16},{"Status":"Not Approached","Tier":"1","Score":"9","Business Name":"Tails in the City","Category":"Pet","Neighborhood":"Gold Coast","Address":"1 E Delaware Pl","Phone":"+1 312-649-0347","Hours":"Mon-Sat 10AM-6PM, Sun 12-5PM","Spoke To":"","Pitch Date":"","Nearby Buildings":"Gold Coast towers, Walton/Delaware buildings","Notes":"⭐ THE Gold Coast pet boutique. Owner-operated. New-mover dog adopters = ICP gold.","id":17},{"Status":"Not Approached","Tier":"1","Score":"9","Business Name":"Sparrow","Category":"Bar","Neighborhood":"Gold Coast","Address":"12 W Elm St","Phone":"+1 312-725-0732","Hours":"Mon-Sun 4PM-2AM (Sat till 3AM)","Spoke To":"","Pitch Date":"","Nearby Buildings":"Gold Coast / Elm St towers","Notes":"⚠️ Premium aesthetic — flyer doesn't fit. Use MAP-ONLY pitch (no physical asset). 4.6★/793.","id":18},{"Status":"Not Approached","Tier":"1","Score":"9","Business Name":"JuiceRx Streeterville","Category":"Juice/Smoothie","Neighborhood":"Streeterville","Address":"Streeterville","Phone":"+1 312-825-1275","Hours":"Mon-Sun 7AM-4PM","Spoke To":"","Pitch Date":"","Nearby Buildings":"Streeterville towers, Lake Shore","Notes":"Local Chicago brand. Owner-operated. Post-yoga reviewer signal. Tier 1.","id":19},{"Status":"Not Approached","Tier":"1","Score":"9","Business Name":"Kapéj Coffee Roasters","Category":"Cafe","Neighborhood":"Old Town","Address":"1447 N Sedgwick St","Phone":"+1 312-291-9022","Hours":"Mon-Fri 7AM-3:30PM, Sat-Sun 7:30AM-3:30PM","Spoke To":"","Pitch Date":"","Nearby Buildings":"Old Town/Lincoln Park border","Notes":"⭐ In-house roasting. Reviewer: 'Great ownership who has a passion.' Cozy, owner-led. 4.7★/654.","id":20},{"Status":"Not Approached","Tier":"1","Score":"9","Business Name":"Groomies","Category":"Pet","Neighborhood":"Old Town","Address":"1225 N La Salle Dr","Phone":"+1 312-654-9555","Hours":"Mon-Fri 8AM-5PM (closed weekends)","Spoke To":"","Pitch Date":"","Nearby Buildings":"Old Town/Gold Coast border, La Salle towers","Notes":"⭐ Owner-operated groomer. 4.8★/118. Loyal local clientele. Easy yes.","id":21},{"Status":"Not Approached","Tier":"1","Score":"9","Business Name":"Paws-a-tively","Category":"Pet","Neighborhood":"Old Town","Address":"1555 N La Salle Dr","Phone":"+1 312-951-6547","Hours":"Tue-Sat 8AM-3:30PM (closed Sun-Mon)","Spoke To":"","Pitch Date":"","Nearby Buildings":"Old Town/Lincoln Park transition","Notes":"Owner-operated groomer. 4.5★/72. 'Bring fur babies' vibe. Easy yes.","id":22},{"Status":"Not Approached","Tier":"1","Score":"9","Business Name":"Coffee Lab & Roasters","Category":"Cafe","Neighborhood":"Lincoln Park","Address":"2823 N Lincoln Ave","Phone":"+1 773-799-8361","Hours":"Mon-Sun 7AM-6PM","Spoke To":"","Pitch Date":"","Nearby Buildings":"Lincoln Park / Lakeview border","Notes":"⭐ In-house roasting. 4.8★/408. 'Good ownership, in house roasting.' Tier 1.","id":23},{"Status":"Not Approached","Tier":"1","Score":"9","Business Name":"Ludlow Charlingtons Coffee Shop","Category":"Cafe","Neighborhood":"Lincoln Park","Address":"2425 N Clark St","Phone":"+1 773-697-7984","Hours":"Mon-Sun 7AM-4PM/5PM","Spoke To":"","Pitch Date":"","Nearby Buildings":"Lincoln Park core (Webster, Clark)","Notes":"⭐ Quirky, dog-friendly. 4.8★/338. Local supports dog rescue. Personality match. Strong yes.","id":24},{"Status":"Not Approached","Tier":"1","Score":"9","Business Name":"Hexe Coffee Co.","Category":"Cafe","Neighborhood":"Lincoln Park","Address":"2000 W Diversey Pkwy","Phone":"+1 773-904-7702","Hours":"Mon-Sun 7:30AM-8PM","Spoke To":"","Pitch Date":"","Nearby Buildings":"Lincoln Park western edge / Bucktown border","Notes":"⭐ Coffee + cocktails hybrid (rare). Gothic theme. 4.8★/996. Distinctive identity.","id":25},{"Status":"Not Approached","Tier":"1","Score":"9","Business Name":"Delilah's","Category":"Bar (Dive)","Neighborhood":"Lincoln Park","Address":"2771 N Lincoln Ave","Phone":"+1 773-472-2771","Hours":"Mon-Fri 4PM-2AM, Sat 11AM-3AM, Sun 11AM-2AM","Spoke To":"","Pitch Date":"","Nearby Buildings":"Lincoln Park N corridor","Notes":"⭐ Iconic dive. Punk/whiskey selection. 4.7★/1168. 'If there's a heaven, this is it.' Cult following.","id":26},{"Status":"Not Approached","Tier":"1","Score":"9","Business Name":"Lincoln Park Pilates","Category":"Fitness","Neighborhood":"Lincoln Park","Address":"2105 N Southport Ave #200","Phone":"+1 312-286-5845","Hours":"Mon-Sun 6AM-8PM","Spoke To":"","Pitch Date":"","Nearby Buildings":"Lincoln Park core, Southport corridor","Notes":"⭐ 4.9★/128. Welcoming, secure entry, sauna. Owner-operated feel. Strong yes.","id":27},{"Status":"Not Approached","Tier":"1","Score":"9","Business Name":"Namastate of Mind","Category":"Fitness","Neighborhood":"Lincoln Park","Address":"1222 W Webster Ave","Phone":"+1 872-354-4243","Hours":"Mon-Sun 6AM-9PM","Spoke To":"","Pitch Date":"","Nearby Buildings":"Lincoln Park Webster corridor","Notes":"Yoga + Pilates. Female-owned. 4.8★/54. Owner mentioned in reviews.","id":28},{"Status":"Not Approached","Tier":"1","Score":"9","Business Name":"Resolve Pilates","Category":"Fitness","Neighborhood":"Lincoln Park","Address":"826 W Armitage Ave Lower Level","Phone":"+1 773-844-5569","Hours":"Mon-Sun varied","Spoke To":"","Pitch Date":"","Nearby Buildings":"Armitage corridor","Notes":"⭐ 5.0★/21. Owner Rachel + team named throughout reviews. Intimate community vibe.","id":29},{"Status":"Not Approached","Tier":"1","Score":"9","Business Name":"Animal Lovers Pet Salon","Category":"Pet","Neighborhood":"Lincoln Park","Address":"2232 N Clybourn Ave","Phone":"+1 773-296-9343","Hours":"Tue-Sat 8:30AM-6PM (Closed Sun-Mon)","Spoke To":"","Pitch Date":"","Nearby Buildings":"Clybourn corridor towers","Notes":"⭐ 4.9★/131. Owner Chip named throughout reviews. Tight-knit community.","id":30},{"Status":"Not Approached","Tier":"1","Score":"9","Business Name":"Vietfive Coffee","Category":"Cafe","Neighborhood":"West Loop","Address":"1116 W Madison St","Phone":"+1 312-929-4732","Hours":"Tue-Sun 7AM-5PM (Closed Mon)","Spoke To":"","Pitch Date":"","Nearby Buildings":"Madison St towers","Notes":"Vietnamese coffee. Family farm story. 4.6★/496. Distinctive identity. Strong yes potential.","id":31},{"Status":"Not Approached","Tier":"1","Score":"9","Business Name":"Prequel Cafe","Category":"Cafe","Neighborhood":"West Loop","Address":"1957 W Chicago Ave","Phone":"—","Hours":"Mon-Sun 7AM-3PM","Spoke To":"","Pitch Date":"","Nearby Buildings":"Chicago Ave / Ukrainian Village edge","Notes":"⭐ Cardamom latte, art gallery vibe. 4.7★/269. Owner mentioned in reviews. Indie + female-owned signal.","id":32},{"Status":"Not Approached","Tier":"1","Score":"9","Business Name":"Lazy Bird","Category":"Bar","Neighborhood":"West Loop","Address":"200 N Green St (basement of The Hoxton)","Phone":"+1 312-761-1799","Hours":"Mon-Sun 5PM-1AM/2AM","Spoke To":"","Pitch Date":"","Nearby Buildings":"Fulton Market towers","Notes":"⭐ Speakeasy in The Hoxton hotel. Live music. 4.5★/523. Premium — use map-only or menu pitch.","id":33},{"Status":"Not Approached","Tier":"1","Score":"9","Business Name":"After Chicago","Category":"Bar","Neighborhood":"West Loop","Address":"1338 W Fulton St","Phone":"—","Hours":"Tue-Sat 5PM-12AM/2AM (Closed Sun-Mon)","Spoke To":"","Pitch Date":"","Nearby Buildings":"Fulton St West Loop towers","Notes":"⭐ Premium bar with food. 4.5★/224. From chef Duffy (Oriole). Strong reviews highlight bartenders by name.","id":34},{"Status":"Not Approached","Tier":"1","Score":"9","Business Name":"BODYROK West Loop","Category":"Fitness","Neighborhood":"West Loop","Address":"185 N Halsted St","Phone":"+1 312-348-6292","Hours":"Mon-Sun 6AM-8:15PM/7:15PM","Spoke To":"","Pitch Date":"","Nearby Buildings":"Halsted/West Loop core","Notes":"Reformer Pilates. 4.8★/67. Instructors named — community-driven. Strong yes.","id":35},{"Status":"Not Approached","Tier":"1","Score":"9","Business Name":"The Yard Fulton Market","Category":"Coworking","Neighborhood":"Fulton Market","Address":"1101 W Lake St","Phone":"+1 312-940-5162","Hours":"Mon-Fri 9:30AM-5:30PM","Spoke To":"","Pitch Date":"","Nearby Buildings":"Fulton Market towers","Notes":"⭐ 5.0★/25. Modern, design-forward. Day-pass-friendly = relocator overlap.","id":36},{"Status":"Not Approached","Tier":"1","Score":"9","Business Name":"Overflow Coffee","Category":"Cafe","Neighborhood":"South Loop","Address":"1449 S Michigan Ave","Phone":"+1 312-283-0066","Hours":"Mon-Fri 7AM-3PM, Sat-Sun 8AM-4PM","Spoke To":"","Pitch Date":"","Nearby Buildings":"South Loop / Michigan Ave towers","Notes":"⭐ 4.6★/493. Indie cafe. 'Nice ambiance, calm and welcoming.' Strong yes.","id":37},{"Status":"Not Approached","Tier":"1","Score":"9","Business Name":"Cafe Deko","Category":"Cafe","Neighborhood":"South Loop","Address":"715 S Dearborn St","Phone":"—","Hours":"Mon-Fri 7AM-6PM, Sat-Sun 8AM-6PM","Spoke To":"","Pitch Date":"","Nearby Buildings":"Printers Row, South Loop core","Notes":"⭐ 4.5★/359. 'Beautiful interior, amazing decor.' Distinctive aesthetic. Owner-operated feel.","id":38},{"Status":"Not Approached","Tier":"1","Score":"9","Business Name":"Chicago French Press at Roosevelt Collection","Category":"Cafe","Neighborhood":"South Loop","Address":"1021 S Delano Ct","Phone":"+1 312-957-1601","Hours":"Mon-Sun 9AM-4PM (Sat 8AM start)","Spoke To":"","Pitch Date":"","Nearby Buildings":"Roosevelt Collection towers","Notes":"⭐ Black-owned. 4.5★/280. Local roaster. Indie brand identity.","id":39},{"Status":"Not Approached","Tier":"1","Score":"9","Business Name":"Club Pilates South Loop","Category":"Fitness","Neighborhood":"South Loop","Address":"710 S Clark St","Phone":"+1 312-764-1220","Hours":"Mon-Sun 6AM-8PM","Spoke To":"","Pitch Date":"","Nearby Buildings":"South Loop core","Notes":"⭐ Reformer Pilates. 4.8★/95. Strong community. Franchisee-led — direct decision possible.","id":40},{"Status":"Not Approached","Tier":"1","Score":"8","Business Name":"Nomad-Chicago","Category":"Cafe","Neighborhood":"River North","Address":"820 N Franklin St","Phone":"+1 312-847-7222","Hours":"Mon-Sun 9AM-3PM","Spoke To":"","Pitch Date":"","Nearby Buildings":"Erie/Franklin towers, GreenWorks","Notes":"Coffee + boutique + event space hybrid. Multi-touch partnership potential.","id":41},{"Status":"Not Approached","Tier":"1","Score":"8","Business Name":"3 Greens Coffee & Bakery","Category":"Cafe","Neighborhood":"Gold Coast","Address":"Inside 900 N Michigan Ave","Phone":"+1 312-915-3916","Hours":"Mon-Sun 8AM-5PM","Spoke To":"","Pitch Date":"","Nearby Buildings":"900 N Michigan, Mag Mile towers","Notes":"Local indie. Mall kiosk — limited operator autonomy. Try to find decision-maker.","id":42},{"Status":"Not Approached","Tier":"1","Score":"8","Business Name":"Double Fun","Category":"Bar","Neighborhood":"Gold Coast","Address":"Near Sparrow","Phone":"—","Hours":"Mon-Thu+Sun 4PM-2AM, Fri-Sat 2PM-2AM/3AM","Spoke To":"Bartender (gave happy hour menu idea)","Pitch Date":"Day 1","Nearby Buildings":"Gold Coast towers","Notes":"💡 Brand new cocktail bar. BARTENDER GAVE THE HAPPY HOUR MENU INSIGHT here. Revisit with menu pitch.","id":43},{"Status":"Not Approached","Tier":"1","Score":"8","Business Name":"Society Coffee","Category":"Cafe","Neighborhood":"Old Town","Address":"1816 N Wells St","Phone":"+1 312-248-8922","Hours":"Mon-Thu 7AM-4PM, Fri-Sun 7AM-5PM/8AM-5PM","Spoke To":"","Pitch Date":"","Nearby Buildings":"Old Town/Wells St towers","Notes":"Female-owned. Owner on floor regularly. Reviewer specifically calls her out as 'cute and welcoming.' Strong yes.","id":44},{"Status":"Not Approached","Tier":"1","Score":"8","Business Name":"The Rabbit Hole","Category":"Bar","Neighborhood":"Old Town","Address":"1208 N Wells St","Phone":"+1 312-274-1824","Hours":"Mon-Thu 3PM-2AM, Fri-Sat till 3AM, Sun till 2AM","Spoke To":"","Pitch Date":"","Nearby Buildings":"Wells St Old Town towers","Notes":"Local bar with games. Friendly bartenders. Use happy hour menu pitch.","id":45},{"Status":"Not Approached","Tier":"1","Score":"8","Business Name":"Lost Soul Found","Category":"Cafe + Boutique","Neighborhood":"Lincoln Park","Address":"1017 W Armitage Ave","Phone":"+1 773-698-6772","Hours":"Tue-Sun varied hours, Mon closed","Spoke To":"","Pitch Date":"","Nearby Buildings":"Armitage corridor","Notes":"Coffee + clothing boutique. Owner Suzanne named in reviews. Strong female-owned indie. 4.6★/38.","id":46},{"Status":"Not Approached","Tier":"1","Score":"8","Business Name":"Love Street","Category":"Bar","Neighborhood":"Lincoln Park","Address":"1325 W Wrightwood Ave","Phone":"+1 773-XXX","Hours":"Mon-Sun 5PM-1AM","Spoke To":"","Pitch Date":"","Nearby Buildings":"Lincoln Park core","Notes":"⭐ 'Best neighborhood cocktail bar I've been to.' 4.7★/216. Cozy date-night vibe. Use map-only or coaster pitch.","id":47},{"Status":"Not Approached","Tier":"1","Score":"8","Business Name":"The Other Side Bar","Category":"Bar","Neighborhood":"Lincoln Park","Address":"2434 N Clark St","Phone":"+1 773-525-2695","Hours":"Mon-Sun 11AM-12AM/1AM","Spoke To":"","Pitch Date":"","Nearby Buildings":"Lincoln Park Clark corridor","Notes":"Cozy neighborhood bar. Friendly staff named in reviews. 4.6★/238. Strong yes for happy hour menu.","id":48},{"Status":"Not Approached","Tier":"1","Score":"8","Business Name":"Pour Decisions Chicago","Category":"Bar","Neighborhood":"Lincoln Park","Address":"2624 N Lincoln Ave","Phone":"+1 866-629-5631","Hours":"Tue-Sun 4PM-2AM/4AM (Closed Mon)","Spoke To":"","Pitch Date":"","Nearby Buildings":"Lincoln Park N corridor","Notes":"Cocktail menu + food. 4.6★/309. Active engagement, fun staff. Happy hour menu pitch.","id":49},{"Status":"Not Approached","Tier":"1","Score":"8","Business Name":"Birch Road (Lincoln Park)","Category":"Coworking","Neighborhood":"Lincoln Park","Address":"1113 W Armitage Ave","Phone":"—","Hours":"Mon-Sun 8AM-11PM","Spoke To":"","Pitch Date":"","Nearby Buildings":"Armitage corridor","Notes":"⭐ 4.9★/83. 'Coworking + community' angle. Gabby named throughout. Different from typical coworking — social.","id":50},{"Status":"Not Approached","Tier":"1","Score":"8","Business Name":"Drip Collective","Category":"Cafe","Neighborhood":"West Loop","Address":"172 N Racine Ave","Phone":"—","Hours":"Tue-Sun 7AM-3PM/5PM (Mon 9AM start)","Spoke To":"","Pitch Date":"","Nearby Buildings":"Racine Ave towers","Notes":"Specialty matcha + lattes. Treats drinks as 'cocktails.' 4.1★/232. Indie aesthetic.","id":51},{"Status":"Not Approached","Tier":"1","Score":"8","Business Name":"Bisous","Category":"Bar","Neighborhood":"Fulton Market","Address":"938 W Fulton Market","Phone":"—","Hours":"Mon-Sun 4PM-1AM/3AM","Spoke To":"","Pitch Date":"","Nearby Buildings":"Fulton Market towers","Notes":"Martini-focused cocktail bar. 4.3★/221. New, hungry. Use menu/coaster pitch.","id":52},{"Status":"Not Approached","Tier":"1","Score":"8","Business Name":"Inkwell","Category":"Bar","Neighborhood":"West Loop","Address":"1039 W Lake St","Phone":"—","Hours":"Mon-Sun 4PM-1AM/2AM","Spoke To":"","Pitch Date":"","Nearby Buildings":"Lake St West Loop towers","Notes":"Intimate cocktail lounge. Date-night spot. 4.6★/112. 'Cocktails are top-notch.' Map-only or menu pitch.","id":53},{"Status":"Not Approached","Tier":"1","Score":"8","Business Name":"The Press Room","Category":"Bar","Neighborhood":"West Loop","Address":"1134 W Washington Blvd","Phone":"+1 773-290-7487","Hours":"Tue-Sat 4PM-11PM/1AM (Closed Mon, Sun)","Spoke To":"","Pitch Date":"","Nearby Buildings":"Washington Blvd West Loop","Notes":"Cocktail + wine + seafood. 4.4★/389. Cozy/speakeasy. Map-only or menu pitch.","id":54},{"Status":"Not Approached","Tier":"1","Score":"8","Business Name":"BODYBAR Pilates Fulton Market","Category":"Fitness","Neighborhood":"Fulton Market","Address":"1035 W Lake St #100A","Phone":"—","Hours":"Mon-Sun 6:30AM-8:30PM","Spoke To":"","Pitch Date":"","Nearby Buildings":"Fulton Market towers","Notes":"Reformer Pilates. 4.8★/48. Body-positive vibe. Manager-level decision possible.","id":55},{"Status":"Not Approached","Tier":"1","Score":"8","Business Name":"Studio Three Fulton Market","Category":"Fitness","Neighborhood":"Fulton Market","Address":"333 N Green St Lobby Level","Phone":"+1 312-638-9292","Hours":"Mon-Sun 5:30AM-8PM","Spoke To":"","Pitch Date":"","Nearby Buildings":"Fulton Market towers","Notes":"Yoga + cycle + interval. 4.7★/148. Multi-location brand. Manager-level.","id":56},{"Status":"Not Approached","Tier":"1","Score":"8","Business Name":"Workbox Fulton Market","Category":"Coworking","Neighborhood":"Fulton Market","Address":"220 N Green St","Phone":"+1 312-728-3144","Hours":"Mon-Fri 8:30AM-5PM","Spoke To":"","Pitch Date":"","Nearby Buildings":"Fulton Market towers","Notes":"⭐ Same brand as RN/Gold Coast Workbox. Pursue together!","id":57},{"Status":"Not Approached","Tier":"1","Score":"8","Business Name":"Working From Fulton Market","Category":"Coworking","Neighborhood":"Fulton Market","Address":"200 N Green St 3rd Floor","Phone":"+1 312-761-1750","Hours":"Mon-Fri 8:30AM-5PM","Spoke To":"","Pitch Date":"","Nearby Buildings":"Fulton Market towers","Notes":"Premium coworking. 4.5★/23. Lockers, bag storage, snacks.","id":58},{"Status":"Not Approached","Tier":"1","Score":"8","Business Name":"Hero Coffee and Bagel Bar","Category":"Cafe","Neighborhood":"Loop","Address":"22 E Jackson Blvd","Phone":"+1 312-285-2434","Hours":"Mon-Sun 7AM-3PM/8AM-3PM","Spoke To":"","Pitch Date":"","Nearby Buildings":"Loop towers, Jackson corridor","Notes":"⭐ 4.6★/916. Loop indie. 'Smooth Criminal' bagel cult. Tight outdoor seating. Strong yes.","id":59},{"Status":"Not Approached","Tier":"1","Score":"8","Business Name":"Sweet Bean","Category":"Cafe/Bakery","Neighborhood":"South Loop","Address":"1152 S Wabash Ave","Phone":"+1 312-248-1881","Hours":"Mon-Sun 8AM-5PM","Spoke To":"","Pitch Date":"","Nearby Buildings":"Wabash South Loop towers","Notes":"Asian bakery + cafe. 4.5★/677. Counterculture coffee. Distinctive identity. Strong yes.","id":60},{"Status":"Not Approached","Tier":"1","Score":"8","Business Name":"Half Sour","Category":"Bar/Restaurant","Neighborhood":"South Loop","Address":"755 S Clark St","Phone":"+1 312-224-1772","Hours":"Mon-Sun 12PM-2AM (10AM weekend)","Spoke To":"","Pitch Date":"","Nearby Buildings":"South Loop core","Notes":"Local bar/restaurant. 4.4★/961. Owner Jessie named in reviews. Local-feel happy hour menu pitch.","id":61},{"Status":"Not Approached","Tier":"1","Score":"8","Business Name":"Vitalogy on Dearborn","Category":"Bar","Neighborhood":"South Loop","Address":"723 S Dearborn St","Phone":"+1 872-318-2118","Hours":"Tue-Sun 4PM-10PM/12AM (Closed Mon)","Spoke To":"","Pitch Date":"","Nearby Buildings":"Printers Row, South Loop","Notes":"Cocktail lounge + food. 4.6★/61. Quality presentation. Map-only or menu pitch.","id":62},{"Status":"Not Approached","Tier":"1","Score":"8","Business Name":"Best Bar","Category":"Bar","Neighborhood":"South Loop/Chinatown border","Address":"2233 S Wentworth Ave","Phone":"+1 312-265-0570","Hours":"Mon-Sun 4PM-12AM/2AM","Spoke To":"","Pitch Date":"","Nearby Buildings":"Chinatown / South Loop transition","Notes":"Cocktail bar with vibe. 4.5★/359. Bartenders named. 'Sexy atmosphere' in reviews.","id":63},{"Status":"Not Approached","Tier":"2","Score":"7","Business Name":"Caffe Umbria","Category":"Cafe","Neighborhood":"River North","Address":"346 N Clark St (Riverwalk)","Phone":"+1 312-955-0288","Hours":"Mon-Fri 7AM-5PM, Sat-Sun 8AM-4PM","Spoke To":"","Pitch Date":"","Nearby Buildings":"Riverwalk corridor towers, Marina City","Notes":"Small chain (Seattle origin). Manager-level decision. Strong POI regardless.","id":64},{"Status":"Not Approached","Tier":"2","Score":"7","Business Name":"Storyville Chicago","Category":"Bar","Neighborhood":"River North","Address":"—","Phone":"+1 872-279-3331","Hours":"Mon-Wed 4PM-12AM, Thu-Fri 4PM-2AM, Sat 11AM-3AM, Sun 11AM-12AM","Spoke To":"","Pitch Date":"","Nearby Buildings":"RN towers, Wells St corridor","Notes":"NOLA-themed cocktails + nightlife. Manager-level decision. Pitch happy hour menu angle.","id":65},{"Status":"Not Approached","Tier":"2","Score":"7","Business Name":"Arbella","Category":"Bar","Neighborhood":"River North","Address":"—","Phone":"+1 312-846-6654","Hours":"Mon 4PM-12AM, Tue-Fri 4PM-2AM, Sat 5PM-3AM, Sun 6PM-1AM","Spoke To":"","Pitch Date":"","Nearby Buildings":"RN towers, AMLI 808","Notes":"Cocktail bar. 4.6★/1,283. Manager-level. Use happy hour menu approach (per Double Fun learning).","id":66},{"Status":"Not Approached","Tier":"2","Score":"7","Business Name":"No Vacancy","Category":"Bar","Neighborhood":"River North","Address":"509 N Wells St","Phone":"+1 312-500-6666","Hours":"Tue-Sat 4:30PM-2AM (Closed Mon, Sun)","Spoke To":"","Pitch Date":"","Nearby Buildings":"Wells St towers, AMLI 808","Notes":"Family-owned bar. 4.7★/266. Personable. Worth direct pitch.","id":67},{"Status":"Not Approached","Tier":"2","Score":"7","Business Name":"Dearly Beloved","Category":"Bar","Neighborhood":"Gold Coast","Address":"900 N Franklin St","Phone":"+1 872-313-4415","Hours":"Wed-Sun 4PM-1AM/2AM (Closed Mon-Tue)","Spoke To":"","Pitch Date":"","Nearby Buildings":"Franklin/Walton towers","Notes":"Premium cocktail. Likely map-only ask (premium aesthetic like Sparrow). 4.6★/694.","id":68},{"Status":"Not Approached","Tier":"2","Score":"7","Business Name":"Colectivo Coffee Lincoln Park","Category":"Cafe","Neighborhood":"Lincoln Park","Address":"2530 N Clark St","Phone":"+1 773-687-8078","Hours":"Mon-Sun 6:30AM-6:30PM","Spoke To":"","Pitch Date":"","Nearby Buildings":"Lincoln Park Clark corridor","Notes":"Wisconsin-based chain (multi-location). Manager-level decision. Strong POI.","id":69},{"Status":"Not Approached","Tier":"2","Score":"7","Business Name":"King of Cups","Category":"Bar","Neighborhood":"Lincoln Park","Address":"2238 N Lincoln Ave","Phone":"+1 872-349-3332","Hours":"Mon-Sun 4-5PM-2AM","Spoke To":"","Pitch Date":"","Nearby Buildings":"Lincoln Park S corridor","Notes":"Goth/medieval themed. Tarot readings. Distinctive. Reservations system suggests organized ops. 4.5★/405.","id":70},{"Status":"Not Approached","Tier":"2","Score":"7","Business Name":"Sawada Coffee","Category":"Cafe","Neighborhood":"West Loop","Address":"112 N Green St","Phone":"+1 312-344-1750","Hours":"Mon-Sun 8AM-4PM","Spoke To":"","Pitch Date":"","Nearby Buildings":"Fulton Market towers, Green St corridor","Notes":"Famous for specialty drinks. 4.6★/2,167 reviews. Likely manager-level decision (high volume).","id":71},{"Status":"Not Approached","Tier":"2","Score":"7","Business Name":"Intelligentsia Monadnock","Category":"Cafe","Neighborhood":"Loop","Address":"53 W Jackson Blvd Monadnock Building","Phone":"+1 312-253-0594","Hours":"Mon-Fri 7AM-6PM, Sat 8AM-2PM (Closed Sun)","Spoke To":"","Pitch Date":"","Nearby Buildings":"Loop financial district towers","Notes":"Chicago-born chain. 4.5★/663. Manager-level. Solid POI.","id":72},{"Status":"Not Approached","Tier":"2","Score":"7","Business Name":"Intelligentsia Randolph","Category":"Cafe","Neighborhood":"Loop","Address":"53 E Randolph St","Phone":"+1 312-920-9332","Hours":"Mon-Sun 6:30AM-7PM","Spoke To":"","Pitch Date":"","Nearby Buildings":"Loop / Millennium Park","Notes":"Same brand. Different location. Manager-level.","id":73},{"Status":"Not Approached","Tier":"2","Score":"7","Business Name":"Vol. 39","Category":"Bar","Neighborhood":"Loop","Address":"39 S LaSalle St","Phone":"+1 312-604-9909","Hours":"Mon-Sat 4PM-10PM (Closed Sun)","Spoke To":"","Pitch Date":"","Nearby Buildings":"Loop financial district","Notes":"Premium hotel bar. 4.6★/350. Map-only ask. Solid POI for relocators.","id":74},{"Status":"Not Approached","Tier":"2","Score":"6","Business Name":"OUD Coffee & Cafe River North","Category":"Cafe","Neighborhood":"River North","Address":"714 N Wells St","Phone":"+1 312-763-6168","Hours":"Mon-Sun 7AM-7PM","Spoke To":"","Pitch Date":"","Nearby Buildings":"Wells St towers (808 N Wells, Hubbard 221)","Notes":"Middle Eastern-inspired pastries. 657 reviews, 4.4★. Long hours (open till 7PM) = good for evening pitches.","id":75},{"Status":"Not Approached","Tier":"2","Score":"6","Business Name":"Three Dots and a Dash","Category":"Bar","Neighborhood":"River North","Address":"435 N Clark St","Phone":"+1 312-610-4220","Hours":"Mon-Wed 4PM-12AM, Thu-Fri 4PM-1AM, Sat 2PM-1AM, Sun 4PM-12AM","Spoke To":"","Pitch Date":"","Nearby Buildings":"RN/Riverwalk towers","Notes":"Major Tiki bar destination. Premium, manager-level. Map-only ask likely (similar to Sparrow learning).","id":76},{"Status":"Not Approached","Tier":"2","Score":"6","Business Name":"La Colombe Coffee Workshop","Category":"Cafe","Neighborhood":"Gold Coast","Address":"4 E Elm St","Phone":"+1 773-295-9279","Hours":"Mon-Sun 6AM-6PM","Spoke To":"","Pitch Date":"","Nearby Buildings":"Chestnut Place, Elm St corridor","Notes":"National chain (Philadelphia HQ). Manager-level. Tier 2 partnership but strong POI.","id":77},{"Status":"Not Approached","Tier":"2","Score":"6","Business Name":"Wake N Bakery","Category":"Cafe","Neighborhood":"Gold Coast","Address":"405 N Wabash Ave","Phone":"+1 312-405-3608","Hours":"Mon-Sun 8AM-10PM/12AM","Spoke To":"","Pitch Date":"","Nearby Buildings":"Wabash corridor towers","Notes":"Small Chicago chain. Manager-level. 4.8★/942.","id":78},{"Status":"Not Approached","Tier":"2","Score":"6","Business Name":"Kriser's Natural Pet (Streeterville)","Category":"Pet","Neighborhood":"Streeterville","Address":"356 E Ohio St","Phone":"+1 312-951-1331","Hours":"Mon-Sat 9AM-8PM, Sun 10AM-6PM","Spoke To":"","Pitch Date":"","Nearby Buildings":"Streeterville Lake Shore towers","Notes":"Small chain. Manager-level. Tier 2.","id":79},{"Status":"Not Approached","Tier":"2","Score":"6","Business Name":"Old Town Pub","Category":"Bar","Neighborhood":"Old Town","Address":"1339 N Wells St","Phone":"+1 312-266-6789","Hours":"Mon 4:30PM-2AM, Tue-Sun 12PM-2AM/3AM","Spoke To":"","Pitch Date":"","Nearby Buildings":"Wells St Old Town towers","Notes":"Pub atmosphere. Manager-level. Decent reviews 4.3★.","id":80},{"Status":"Not Approached","Tier":"2","Score":"6","Business Name":"ESPRESSO AND MILK","Category":"Cafe","Neighborhood":"West Loop/Loop border","Address":"20 N Wacker Dr Suite 105","Phone":"—","Hours":"Mon-Fri 7AM-3PM (Closed weekends)","Spoke To":"","Pitch Date":"","Nearby Buildings":"Wacker Dr towers","Notes":"Loop kiosk. Manager-level. Tier 2. Specialty matcha cult.","id":81},{"Status":"Not Approached","Tier":"2","Score":"6","Business Name":"Happy Monday Coffee - Loop","Category":"Cafe","Neighborhood":"Loop","Address":"30 E Adams St","Phone":"—","Hours":"Mon-Fri 8AM-5PM, Sat-Sun 9AM-3PM","Spoke To":"","Pitch Date":"","Nearby Buildings":"Loop core","Notes":"Modern aesthetic, infused options. 4.4★/264. Manager-level likely.","id":82}];
+
+// ═════════════════════════════════════════════════════════════
+// STATE
+// ═════════════════════════════════════════════════════════════
+const STORAGE_KEY = 'myapt_partners_v1';
+const WEBHOOK_KEY = 'myapt_webhook_url';
+const LAST_SYNC_KEY = 'myapt_last_sync';
+
+let state = {
+  records: [],
+  filter: 'tier1',
+  search: '',
+  webhookUrl: '',
+};
+
+// ═════════════════════════════════════════════════════════════
+// DATA LOAD/SAVE
+// ═════════════════════════════════════════════════════════════
+function loadState() {
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (stored) {
+      state.records = JSON.parse(stored);
+    } else {
+      state.records = JSON.parse(JSON.stringify(SEED_RECORDS));
+      saveState();
+    }
+  } catch (e) {
+    console.error('Load failed', e);
+    state.records = JSON.parse(JSON.stringify(SEED_RECORDS));
+  }
+  state.webhookUrl = localStorage.getItem(WEBHOOK_KEY) || '';
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state.records));
+  } catch (e) {
+    console.error('Save failed', e);
+    toast('⚠ Save failed. Check storage.', 'gold');
+  }
+}
+
+function syncToSheet(record) {
+  if (!state.webhookUrl) return;
+
+  // Fire-and-forget POST. We use 'no-cors' to avoid CORS preflight issues
+  // with Apps Script Web Apps. Trade-off: we can't read the response, but
+  // we don't need to — the server logs the write itself.
+  fetch(state.webhookUrl, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(record),
+  }).then(() => {
+    localStorage.setItem(LAST_SYNC_KEY, Date.now().toString());
+    document.getElementById('sync-status').textContent = 'SYNCED ✓';
+    document.getElementById('sync-status').className = 'sync-status synced';
+    setTimeout(() => updateSyncBadge(), 2000);
+  }).catch(err => {
+    console.error('Sync failed', err);
+  });
+}
+
+function updateSyncBadge() {
+  const badge = document.getElementById('sync-status');
+  if (state.webhookUrl) {
+    badge.textContent = 'SYNCED';
+    badge.className = 'sync-status synced';
+  } else {
+    badge.textContent = 'LOCAL';
+    badge.className = 'sync-status local';
+  }
+}
+
+// ═════════════════════════════════════════════════════════════
+// UI HELPERS
+// ═════════════════════════════════════════════════════════════
+function toast(msg, variant = '') {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = 'toast visible ' + variant;
+  setTimeout(() => { el.className = 'toast ' + variant; }, 2400);
+}
+
+function statusClass(status) {
+  if (status === 'YES') return 'yes';
+  if (status === 'NO') return 'no';
+  if (status === 'REVISIT') return 'revisit';
+  if (status === 'Pending') return 'pending';
+  return '';
+}
+
+// ═════════════════════════════════════════════════════════════
+// STATS
+// ═════════════════════════════════════════════════════════════
+function renderStats() {
+  const yes = state.records.filter(r => r.Status === 'YES').length;
+  const revisit = state.records.filter(r => r.Status === 'REVISIT').length;
+  const t1Left = state.records.filter(r => r.Tier === '1' && r.Status === 'Not Approached').length;
+  const total = state.records.length;
+
+  document.getElementById('stat-yes').textContent = yes;
+  document.getElementById('stat-revisit').textContent = revisit;
+  document.getElementById('stat-tier1').textContent = t1Left;
+  document.getElementById('stat-total').textContent = total;
+
+  // YES stack
+  const yesNames = state.records.filter(r => r.Status === 'YES').map(r => r['Business Name']);
+  const stack = document.getElementById('yes-stack');
+  if (yesNames.length > 0) {
+    document.getElementById('yes-stack-names').textContent = yesNames.join(' · ');
+    stack.style.display = 'block';
+  } else {
+    stack.style.display = 'none';
+  }
+}
+
+// ═════════════════════════════════════════════════════════════
+// FILTERS
+// ═════════════════════════════════════════════════════════════
+const FILTERS = [
+  { id: 'tier1',     label: '★ Tier 1 to hit',  match: r => r.Tier === '1' && r.Status === 'Not Approached' },
+  { id: 'all',       label: 'All',              match: r => true },
+  { id: 'yes',       label: 'YES',              match: r => r.Status === 'YES' },
+  { id: 'revisit',   label: 'Revisit',          match: r => r.Status === 'REVISIT' || r.Status === 'Pending' },
+  { id: 'cafe',      label: 'Cafes',            match: r => /Cafe/i.test(r.Category) },
+  { id: 'bar',       label: 'Bars',             match: r => /Bar/i.test(r.Category) },
+  { id: 'fitness',   label: 'Fitness',          match: r => /Fitness/i.test(r.Category) },
+  { id: 'pet',       label: 'Pet',              match: r => /Pet/i.test(r.Category) },
+  { id: 'coworking', label: 'Coworking',        match: r => /Coworking/i.test(r.Category) },
+  { id: 'rn',        label: 'River North',      match: r => r.Neighborhood === 'River North' },
+  { id: 'gc',        label: 'Gold Coast',       match: r => r.Neighborhood === 'Gold Coast' },
+  { id: 'lp',        label: 'Lincoln Park',     match: r => r.Neighborhood === 'Lincoln Park' },
+  { id: 'ot',        label: 'Old Town',         match: r => r.Neighborhood === 'Old Town' },
+  { id: 'st',        label: 'Streeterville',    match: r => r.Neighborhood === 'Streeterville' },
+  { id: 'wl',        label: 'West Loop',        match: r => /West Loop/.test(r.Neighborhood) },
+  { id: 'fm',        label: 'Fulton Market',    match: r => r.Neighborhood === 'Fulton Market' },
+  { id: 'loop',      label: 'Loop',             match: r => r.Neighborhood === 'Loop' },
+  { id: 'sl',        label: 'South Loop',       match: r => /South Loop/.test(r.Neighborhood) },
+];
+
+function renderFilters() {
+  const filtersEl = document.getElementById('filters');
+  filtersEl.innerHTML = '';
+  FILTERS.forEach(f => {
+    const count = state.records.filter(f.match).length;
+    if (count === 0 && f.id !== 'all') return;
+
+    const chip = document.createElement('button');
+    chip.className = 'chip' + (state.filter === f.id ? ' active' : '');
+    chip.innerHTML = `${f.label}<span class="chip-count">${count}</span>`;
+    chip.onclick = () => {
+      state.filter = f.id;
+      renderFilters();
+      renderList();
+      // Scroll list back to top on filter change
+      window.scrollTo({ top: document.querySelector('.filters').offsetTop - 60, behavior: 'instant' });
+    };
+    filtersEl.appendChild(chip);
+  });
+}
+
+// ═════════════════════════════════════════════════════════════
+// LIST
+// ═════════════════════════════════════════════════════════════
+const STATUS_SORT = { 'YES': 1, 'REVISIT': 2, 'Pending': 3, 'Not Approached': 4, 'NO': 5 };
+
+function getFiltered() {
+  const filterDef = FILTERS.find(f => f.id === state.filter) || FILTERS[0];
+  const search = state.search.trim().toLowerCase();
+
+  return state.records
+    .filter(filterDef.match)
+    .filter(r => {
+      if (!search) return true;
+      return (r['Business Name'] || '').toLowerCase().includes(search)
+        || (r.Neighborhood || '').toLowerCase().includes(search)
+        || (r.Category || '').toLowerCase().includes(search);
+    })
+    .sort((a, b) => {
+      // Status priority, then tier asc, then score desc
+      const sa = STATUS_SORT[a.Status] ?? 99;
+      const sb = STATUS_SORT[b.Status] ?? 99;
+      if (sa !== sb) return sa - sb;
+      const ta = parseInt(a.Tier) || 9;
+      const tb = parseInt(b.Tier) || 9;
+      if (ta !== tb) return ta - tb;
+      const sca = parseInt(a.Score) || 0;
+      const scb = parseInt(b.Score) || 0;
+      return scb - sca;
+    });
+}
+
+function renderList() {
+  const list = document.getElementById('list');
+  const filtered = getFiltered();
+
+  if (filtered.length === 0) {
+    list.innerHTML = '<div class="empty-state">No matches.<br>Try a different filter.</div>';
+    return;
+  }
+
+  list.innerHTML = '';
+  filtered.forEach((r, idx) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.style.animationDelay = `${Math.min(idx * 18, 400)}ms`;
+
+    const tier = parseInt(r.Tier) || 3;
+    const score = r.Score || '';
+
+    card.innerHTML = `
+      <div class="card-status-dot ${statusClass(r.Status)}"></div>
+      <div class="card-body">
+        <div class="card-name">${escapeHtml(r['Business Name'])}</div>
+        <div class="card-meta">
+          <span>${escapeHtml(r.Category || '')}</span>
+          <span class="dot">·</span>
+          <span>${escapeHtml(r.Neighborhood || '')}</span>
+          ${score ? `<span class="dot">·</span><span>★ ${escapeHtml(score)}</span>` : ''}
+        </div>
+      </div>
+      <div class="card-tier ${tier === 2 ? 't2' : tier === 3 ? 't3' : ''}">${tier}</div>
+    `;
+
+    card.onclick = () => openDetail(r.id);
+    list.appendChild(card);
+  });
+}
+
+function escapeHtml(s) {
+  if (s == null) return '';
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+// ═════════════════════════════════════════════════════════════
+// DETAIL VIEW
+// ═════════════════════════════════════════════════════════════
+let currentDetailId = null;
+
+function openDetail(id) {
+  const rec = state.records.find(r => r.id === id);
+  if (!rec) return;
+  currentDetailId = id;
+
+  const body = document.getElementById('detail-body');
+  document.getElementById('detail-header-title').textContent = rec.Neighborhood || '';
+
+  const tier = parseInt(rec.Tier) || 3;
+  const phone = (rec.Phone || '').replace(/[^\d+]/g, '');
+  const mapsQuery = encodeURIComponent(`${rec['Business Name']} ${rec.Address || ''} Chicago`);
+
+  body.innerHTML = `
+    <div class="detail-name">${escapeHtml(rec['Business Name'])}</div>
+
+    <div class="detail-tags">
+      <span class="tag tier${tier === 1 ? '1' : tier === 2 ? '2' : ''}">Tier ${tier}</span>
+      ${rec.Score ? `<span class="tag score">Score ${escapeHtml(rec.Score)}</span>` : ''}
+      <span class="tag">${escapeHtml(rec.Category || '')}</span>
+      <span class="tag">${escapeHtml(rec.Neighborhood || '')}</span>
+    </div>
+
+    <div class="status-buttons">
+      <button class="status-btn yes ${rec.Status === 'YES' ? 'active' : ''}" data-status="YES">✓ YES</button>
+      <button class="status-btn no ${rec.Status === 'NO' ? 'active' : ''}" data-status="NO">✗ NO</button>
+      <button class="status-btn revisit ${rec.Status === 'REVISIT' ? 'active' : ''}" data-status="REVISIT">↻ REVISIT</button>
+      <button class="status-btn notin ${rec.Status === 'Pending' ? 'active' : ''}" data-status="Pending">— NOT IN</button>
+    </div>
+
+    ${rec.Address && rec.Address !== '—' ? `
+    <div class="detail-section">
+      <div class="detail-label">Address</div>
+      <div class="detail-value">${escapeHtml(rec.Address)}</div>
+    </div>` : ''}
+
+    ${rec.Hours ? `
+    <div class="detail-section">
+      <div class="detail-label">Hours</div>
+      <div class="detail-value">${escapeHtml(rec.Hours)}</div>
+    </div>` : ''}
+
+    <div class="detail-section">
+      <div class="detail-label">Notes (your reference)</div>
+      <div class="detail-value notes">${escapeHtml(rec.Notes || 'No notes yet.')}</div>
+    </div>
+
+    ${rec['Nearby Buildings'] ? `
+    <div class="detail-section">
+      <div class="detail-label">Nearby buildings (for pitch)</div>
+      <div class="detail-value">${escapeHtml(rec['Nearby Buildings'])}</div>
+    </div>` : ''}
+
+    <div class="detail-section">
+      <div class="detail-label">Spoke to</div>
+      <input class="spoke-to-edit" id="spoke-to-input" value="${escapeHtml(rec['Spoke To'] || '')}" placeholder="e.g. Owner, Alex, manager…">
+    </div>
+
+    <div class="detail-section">
+      <div class="detail-label">Field notes (auto-saved)</div>
+      <textarea class="notes-edit" id="field-notes-input" placeholder="What did they say? What's the next step?">${escapeHtml(rec['Field Notes'] || '')}</textarea>
+    </div>
+
+    ${phone ? `<a href="tel:${phone}" class="detail-call-btn">📞 Call ${escapeHtml(rec.Phone)}</a>` : ''}
+    <a href="https://www.google.com/maps/search/?api=1&query=${mapsQuery}" target="_blank" rel="noopener" class="detail-maps-btn">🗺 Open in Maps</a>
+  `;
+
+  // Wire up status buttons
+  body.querySelectorAll('.status-btn').forEach(btn => {
+    btn.onclick = () => updateStatus(id, btn.dataset.status);
+  });
+
+  // Wire up debounced text saves
+  const spokeInput = document.getElementById('spoke-to-input');
+  const notesInput = document.getElementById('field-notes-input');
+  let saveTimer;
+  const debouncedSave = () => {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      const r = state.records.find(x => x.id === id);
+      if (!r) return;
+      r['Spoke To'] = spokeInput.value;
+      r['Field Notes'] = notesInput.value;
+      saveState();
+      syncToSheet(r);
+    }, 600);
+  };
+  spokeInput.oninput = debouncedSave;
+  notesInput.oninput = debouncedSave;
+
+  document.getElementById('detail').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeDetail() {
+  document.getElementById('detail').classList.remove('open');
+  document.body.style.overflow = '';
+  currentDetailId = null;
+}
+
+function updateStatus(id, status) {
+  const rec = state.records.find(r => r.id === id);
+  if (!rec) return;
+
+  rec.Status = status;
+  if (!rec['Pitch Date']) {
+    const today = new Date();
+    rec['Pitch Date'] = today.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  }
+
+  saveState();
+  syncToSheet(rec);
+
+  // Update buttons in place
+  document.querySelectorAll('.status-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector(`.status-btn[data-status="${status}"]`)?.classList.add('active');
+
+  // Re-render stats + list (silently in background)
+  renderStats();
+  renderList();
+  renderFilters();
+
+  // Toast feedback
+  const messages = {
+    'YES': '🎉 YES banked. Onward.',
+    'NO': 'Logged. Onto the next.',
+    'REVISIT': '↻ Saved for revisit.',
+    'Pending': 'Logged — manager wasn\'t in.',
+  };
+  const variants = { 'YES': 'green', 'NO': '', 'REVISIT': 'gold', 'Pending': '' };
+  toast(messages[status] || 'Saved.', variants[status] || '');
+}
+
+// ═════════════════════════════════════════════════════════════
+// SETTINGS
+// ═════════════════════════════════════════════════════════════
+function openSettings() {
+  document.getElementById('webhook-url').value = state.webhookUrl;
+  document.getElementById('settings-overlay').classList.add('open');
+}
+
+function closeSettings() {
+  document.getElementById('settings-overlay').classList.remove('open');
+}
+
+function saveWebhook() {
+  const url = document.getElementById('webhook-url').value.trim();
+  if (url && !url.startsWith('https://script.google.com/')) {
+    toast('⚠ URL should start with https://script.google.com/', 'gold');
+    return;
+  }
+  state.webhookUrl = url;
+  if (url) {
+    localStorage.setItem(WEBHOOK_KEY, url);
+    toast('✓ Webhook saved. Future changes will sync.', 'green');
+  } else {
+    localStorage.removeItem(WEBHOOK_KEY);
+    toast('Webhook cleared. Local-only mode.');
+  }
+  updateSyncBadge();
+  closeSettings();
+}
+
+function exportCsv() {
+  const cols = ['id','Status','Tier','Score','Business Name','Category','Neighborhood','Address','Phone','Hours','Spoke To','Pitch Date','Nearby Buildings','Notes','Field Notes'];
+  const lines = [cols.join(',')];
+  state.records.forEach(r => {
+    const row = cols.map(c => {
+      const v = (r[c] ?? '').toString();
+      if (v.includes(',') || v.includes('"') || v.includes('\n')) {
+        return '"' + v.replace(/"/g, '""') + '"';
+      }
+      return v;
+    });
+    lines.push(row.join(','));
+  });
+
+  const csv = lines.join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  const today = new Date().toISOString().slice(0, 10);
+  a.download = `myAPT_partners_${today}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  toast('✓ CSV exported', 'green');
+}
+
+function resetData() {
+  if (!confirm('Reset all data to seed records? This will erase all your YES/NO/REVISIT logs.')) return;
+  state.records = JSON.parse(JSON.stringify(SEED_RECORDS));
+  saveState();
+  renderStats();
+  renderFilters();
+  renderList();
+  toast('✓ Reset to seed data', 'gold');
+  closeSettings();
+}
+
+// ═════════════════════════════════════════════════════════════
+// INIT
+// ═════════════════════════════════════════════════════════════
+function init() {
+  loadState();
+  renderStats();
+  renderFilters();
+  renderList();
+  updateSyncBadge();
+
+  document.getElementById('search').oninput = (e) => {
+    state.search = e.target.value;
+    renderList();
+  };
+  document.getElementById('back-btn').onclick = closeDetail;
+  document.getElementById('settings-fab').onclick = openSettings;
+  document.getElementById('close-settings').onclick = closeSettings;
+  document.getElementById('save-webhook').onclick = saveWebhook;
+  document.getElementById('export-csv').onclick = exportCsv;
+  document.getElementById('reset-confirm').onclick = resetData;
+  document.getElementById('settings-overlay').onclick = (e) => {
+    if (e.target.id === 'settings-overlay') closeSettings();
+  };
+
+  // Keyboard escape closes detail
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (document.getElementById('detail').classList.contains('open')) closeDetail();
+      else if (document.getElementById('settings-overlay').classList.contains('open')) closeSettings();
+    }
+  });
+
+  // Reveal app
+  setTimeout(() => document.getElementById('app').classList.add('ready'), 50);
+}
+
+init();
+</script>
+</body>
+</html>
